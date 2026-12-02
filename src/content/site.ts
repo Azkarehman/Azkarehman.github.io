@@ -28,7 +28,7 @@ export const CV_PATH = "/images/Azka_Rehman_CV.pdf";
 export const profile = {
   name: "Azka Rehman",
   lede:
-    "I study what deep learning models can learn from routine medical images about conditions the scan was not acquired to measure. My first-author studies ask whether an abdominal CT scan can improve cardiovascular risk prediction and what a chest radiograph can reveal about carotid atherosclerosis.",
+    "My research asks what deep learning models can learn from routine medical images about conditions the scan was not acquired to measure. In first- and co-first-author studies, I asked whether an abdominal CT scan could improve cardiovascular risk prediction and what a chest radiograph could reveal about carotid atherosclerosis.",
   role: "AI Research Engineer at Advisor Lauren, an AI company in Seoul · M.S. in Biomedical Science, Seoul National University, 2025",
   email: "azkarehman2598@gmail.com",
   scholar: "https://scholar.google.com/citations?user=l_B-GWgAAAAJ&hl=en",

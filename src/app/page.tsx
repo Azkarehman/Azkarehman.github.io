@@ -69,7 +69,7 @@ export default function Home() {
             <div className="prose-block">
               <p>
                 Medical images are acquired to answer one clinical question, yet they
-                often carry information about others. At Seoul National University I
+                can carry information about others. At Seoul National University I
                 asked whether an abdominal CT scan acquired for another clinical purpose
                 could improve estimates of a patient&rsquo;s future cardiovascular risk,
                 and whether a routine chest radiograph could identify signs associated
@@ -80,9 +80,9 @@ export default function Home() {
                 cardiovascular risk.
               </p>
               <p>
-                Alongside this research, I have built imaging models for production
-                systems: medical imaging models at HealthHub and drone-based inspection
-                models for wind turbine blades at Advisor Lauren.
+                In industry, I have built imaging models for production systems: medical
+                imaging models at HealthHub (2021&ndash;2023) and drone-based inspection
+                models for wind turbine blades at Advisor Lauren (since 2026).
               </p>
             </div>
 
@@ -201,9 +201,9 @@ export default function Home() {
                     compared four foundation models (Rad-DINO, DINOv2, OpenCLIP, and
                     CheXagent) under three adaptation strategies (linear probing, selective
                     fine-tuning, and low-rank adaptation) using data from 5,785
-                    participants. We then evaluated the selected model&rsquo;s score in a
-                    separate cohort of 32,524 participants from the same health-screening
-                    center.
+                    participants. We then evaluated the selected model&rsquo;s score
+                    (Rad-DINO with low-rank adaptation) in a separate cohort of 32,524
+                    participants from the same health-screening center.
                   </dd>
                 </div>
                 <div>
@@ -228,12 +228,12 @@ export default function Home() {
                 label="Figure 5"
                 alt="An original chest radiograph at top left, followed by twelve Grad-CAM heat maps of the same radiograph in groups of three: Rad-DINO and OpenCLIP in the middle row, DINOv2 and CheXagent in the bottom row. Within each group the maps are for linear, selective, and LoRA fine-tuning."
                 caption="One chest radiograph, four foundation models, and three adaptation strategies. The Grad-CAM maps show how the image regions highlighted by each model change with fine-tuning."
-                readingNote="Each model name sits above its three maps (linear, selective, and LoRA fine-tuning). Compare the three maps for a single model before comparing across models."
+                readingNote="Each model name sits above its three maps (linear, selective, and LoRA fine-tuning). Compare the three maps for a single model before comparing across models: Rad-DINO, for example, reached an AUC of 0.74 with both selective fine-tuning and LoRA, yet the two maps highlight different anatomy."
                 credit={
                   <>
                     Figure 5 from Rehman, Kim, et al.,{" "}
                     <a href={CXR_PAPER}>Journal of the American Heart Association, 2026</a>.
-                    &copy; 2026 The Authors.{" "}
+                    &copy; 2026 The Author(s).{" "}
                     <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>;
                     reproduced without modification.
                   </>
@@ -315,7 +315,7 @@ export default function Home() {
                   on a ship. I used that dataset for research on 6D pose estimation.
                 </p>
                 <p className="project-links">
-                  <a href={POSE_CODE}>Code</a>
+                  <a href={POSE_CODE}>Code for the pose estimation study</a>
                 </p>
               </li>
             </ul>

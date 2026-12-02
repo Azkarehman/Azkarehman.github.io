@@ -17,7 +17,7 @@ const sans = Inter({
 });
 
 const description =
-  "Azka Rehman studies what deep learning models can learn from routine medical images about conditions the scan was not acquired to measure, such as cardiovascular risk from abdominal CT and carotid atherosclerosis from chest radiographs.";
+  "Azka Rehman's research asks what deep learning models can learn from routine medical images about conditions the scan was not acquired to measure, such as cardiovascular risk from abdominal CT and carotid atherosclerosis from chest radiographs.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://azkarehman.github.io"),

@@ -1,120 +1,770 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+   Design tokens
+   A restrained, print-like palette: warm paper, near-black ink, one
+   ink-blue accent for links. Typography carries the hierarchy.
+------------------------------------------------------------------- */
+@theme inline {
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
 @theme {
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-  --color-cream: #faf8f5;
-  --color-paper: #f5f0eb;
-  --color-ink: #1a1a2e;
-  --color-ink-light: #4a4a5a;
-  --color-ink-muted: #8a8a9a;
-  --color-accent: #c05746;
-  --color-accent-blue: #2563eb;
-  --color-accent-teal: #0d9488;
-  --color-border: #e5e0db;
+  --color-cream: #fcfbf8;
+  --color-paper: #f3f1eb;
+  --color-ink: #1c1c1a;
+  --color-ink-light: #45453f;
+  --color-ink-muted: #66665f;
+  --color-accent: #1f4b8f;
+  --color-accent-blue: #1f4b8f;
+  --color-accent-teal: #1f5f5b;
+  --color-border: #e1ddd3;
+}
+
+:root {
+  --paper: var(--color-cream);
+  --panel: var(--color-paper);
+  --ink: var(--color-ink);
+  --ink-2: var(--color-ink-light);
+  --ink-3: var(--color-ink-muted);
+  --rule: var(--color-border);
+  --accent: var(--color-accent);
+  --accent-strong: #15376b;
+  --measure: 41rem;
+  --wide: 62rem;
+  --gutter: clamp(1.25rem, 5vw, 2.5rem);
 }
 
 @layer base {
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 1.25rem;
   }
 
-  html {
-    scroll-behavior: smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   body {
-    background: var(--color-cream);
-    background-image:
-      linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-    background-size: 40px 40px;
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-    overflow-x: hidden;
-    line-height: 1.7;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-kerning: normal;
+    font-variant-numeric: oldstyle-nums proportional-nums;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
 
-  ::-webkit-scrollbar {
-    width: 6px;
+  @media (min-width: 48rem) {
+    body {
+      font-size: 1.125rem;
+    }
   }
-  ::-webkit-scrollbar-track {
-    background: var(--color-cream);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-ink-muted);
-    border-radius: 3px;
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 
   ::selection {
-    background: rgba(192, 87, 70, 0.15);
+    background: #d9e3f2;
   }
 }
 
+/* ------------------------------------------------------------------
+   Homepage
+------------------------------------------------------------------- */
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: var(--gutter);
+    top: -4rem;
+    z-index: 10;
+    padding: 0.5rem 0.9rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    top: 0.75rem;
+  }
+
+  .home a {
+    color: var(--accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  .home a:hover {
+    color: var(--accent-strong);
+    text-decoration-color: currentColor;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: calc(var(--measure) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .wrap-wide {
+    width: 100%;
+    max-width: calc(var(--wide) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* Small sans-serif labels used for metadata */
+  .label {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead {
+    padding-top: clamp(3rem, 9vw, 6.5rem);
+    padding-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+  .masthead-grid {
+    display: grid;
+    gap: 1.25rem;
+    align-items: start;
+  }
+  @media (min-width: 44rem) {
+    .masthead-grid {
+      grid-template-columns: minmax(0, 1fr) 8rem;
+      gap: 2.5rem;
+    }
+  }
+  /* On wide screens the portrait hangs in the right margin so the text
+     keeps the full reading measure and aligns with the sections below. */
+  @media (min-width: 72rem) {
+    .masthead-grid {
+      grid-template-columns: var(--measure) 9.5rem;
+      gap: 3rem;
+      margin-right: -12.5rem;
+    }
+  }
+  .masthead h1 {
+    font-size: clamp(2.5rem, 7vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    font-variation-settings: "opsz" 60;
+  }
+  .masthead .lede {
+    margin-top: 1.25rem;
+    font-size: clamp(1.1875rem, 2.4vw, 1.375rem);
+    line-height: 1.5;
+    color: var(--ink);
+    font-variation-settings: "opsz" 24;
+  }
+  .masthead .role {
+    margin-top: 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .portrait {
+    width: 5.5rem;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: 2px;
+    background: var(--panel);
+    order: -1;
+  }
+  @media (min-width: 44rem) {
+    .portrait {
+      width: 8rem;
+      order: 0;
+      margin-top: 0.5rem;
+    }
+  }
+  @media (min-width: 72rem) {
+    .portrait {
+      width: 9.5rem;
+    }
+  }
+
+  .actions {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    list-style: none;
+    padding: 0;
+  }
+  .home .actions a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+
+  /* ---------- Sections ---------- */
+  .section {
+    border-top: 1px solid var(--rule);
+    padding-block: clamp(2.75rem, 7vw, 4.5rem);
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    margin-bottom: 1.75rem;
+  }
+  .section-head h2 {
+    font-size: clamp(1.5rem, 3.2vw, 1.875rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-variation-settings: "opsz" 40;
+  }
+  .prose-block > * + * {
+    margin-top: 1.05em;
+  }
+  .prose-block p {
+    color: var(--ink);
+  }
+  .subhead {
+    margin-top: 2.25rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    font-variation-settings: "opsz" 24;
+  }
+
+  /* ---------- Featured studies ---------- */
+  .study + .study {
+    margin-top: clamp(3.25rem, 8vw, 5rem);
+    padding-top: clamp(3.25rem, 8vw, 5rem);
+    border-top: 1px solid var(--rule);
+  }
+  .study-meta {
+    margin-bottom: 0.6rem;
+    line-height: 1.6;
+  }
+  .study h3 {
+    font-size: clamp(1.4375rem, 3.4vw, 1.875rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-variation-settings: "opsz" 40;
+    text-wrap: balance;
+  }
+  .study-points {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 1.15rem;
+  }
+  .study-points dt {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 0.2rem;
+  }
+  .study-points dd {
+    margin: 0;
+  }
+  .study-links {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    list-style: none;
+    padding: 0;
+  }
+  .study-next {
+    margin-top: 1.5rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--rule);
+    color: var(--ink-2);
+    font-style: italic;
+  }
+
+  /* ---------- Figures ---------- */
+  .figure {
+    margin-top: 2rem;
+  }
+  .figure-frame {
+    display: block;
+    background: #fff;
+    border: 1px solid var(--rule);
+    padding: clamp(0.5rem, 1.5vw, 1rem);
+  }
+  .figure-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .home a.figure-open {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: zoom-in;
+  }
+  .figure-hint {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    padding: 0.3rem 0.6rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #fff;
+    background: rgba(28, 28, 26, 0.78);
+    border-radius: 2px;
+  }
+  .figure figcaption {
+    max-width: var(--measure);
+    margin-top: 0.9rem;
+    font-size: 0.9875rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .figure .reading-note {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--ink-2);
+  }
+  .figure .credit,
+  .results .credit {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+
+  /* Lightbox (native <dialog>) */
+  .lightbox {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #f7f6f2;
+    color: var(--ink);
+  }
+  .lightbox::backdrop {
+    background: rgba(20, 20, 18, 0.6);
+  }
+  .lightbox[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem var(--gutter);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    background: var(--paper);
+  }
+  .lightbox-title {
+    color: var(--ink-2);
+    min-width: 0;
+  }
+  .lightbox-controls {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+  .lightbox-controls button {
+    font: inherit;
+    font-weight: 500;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .lightbox-controls button:hover {
+    border-color: var(--ink-3);
+  }
+  .lightbox-body {
+    flex: 1;
+    overflow: auto;
+    padding: var(--gutter);
+    display: flex;
+  }
+  .lightbox-body img {
+    display: block;
+    margin: auto;
+    background: #fff;
+  }
+  .lightbox-body[data-zoom="fit"] img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .lightbox-body[data-zoom="actual"] img {
+    max-width: none;
+    max-height: none;
+  }
+  .lightbox-body[data-zoom="actual"] {
+    display: block;
+  }
+
+  /* Results display for the abdominal CT study */
+  .results {
+    margin-top: 2rem;
+    max-width: var(--measure);
+  }
+  .results table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-variant-numeric: lining-nums tabular-nums;
+    background: #fff;
+    border: 1px solid var(--rule);
+  }
+  .results caption {
+    caption-side: top;
+    text-align: left;
+    padding-bottom: 0.6rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .results th,
+  .results td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--rule);
+  }
+  .results thead th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    background: var(--paper);
+  }
+  .results td.num,
+  .results th.num {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .results tbody th {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .results .value {
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .results .bar {
+    display: block;
+    position: relative;
+    height: 0.45rem;
+    margin-top: 0.55rem;
+    background: #ece9e1;
+  }
+  .results .bar > span {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    background: #8a8a82;
+  }
+  .results tr.is-combined .bar > span {
+    background: var(--accent);
+  }
+  .results .scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.3rem;
+    font-size: 0.6875rem;
+    color: var(--ink-3);
+  }
+  .results tfoot td {
+    border-bottom: 0;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    background: var(--paper);
+  }
+  .results figcaption {
+    margin-top: 0.9rem;
+    font-size: 0.9875rem;
+    line-height: 1.55;
+  }
+
+  /* ---------- Projects ---------- */
+  .project-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 2.25rem;
+  }
+  .project h3 {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    font-variation-settings: "opsz" 24;
+  }
+  .project .where {
+    margin-top: 0.3rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--ink-3);
+  }
+  .project p.summary {
+    margin-top: 0.55rem;
+  }
+  .status {
+    display: inline-block;
+    margin-left: 0.15rem;
+    padding: 0.05rem 0.45rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink-2);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    background: #fff;
+    vertical-align: 0.1em;
+    white-space: nowrap;
+  }
+
+  /* ---------- Publications ---------- */
+  .pub-group + .pub-group {
+    margin-top: 2.5rem;
+  }
+  .pub-group h3 {
+    margin-bottom: 1.1rem;
+  }
+  .pub-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .pub {
+    display: grid;
+    gap: 0.15rem 1.5rem;
+  }
+  @media (min-width: 44rem) {
+    .pub {
+      grid-template-columns: 3.25rem minmax(0, 1fr);
+    }
+  }
+  .pub-year {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-3);
+    font-variant-numeric: lining-nums tabular-nums;
+    padding-top: 0.15rem;
+  }
+  .pub-title {
+    font-weight: 600;
+    line-height: 1.4;
+    font-variation-settings: "opsz" 20;
+  }
+  .pub-authors {
+    margin-top: 0.2rem;
+    font-size: 0.96875rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .pub-authors .me {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .pub-venue {
+    margin-top: 0.15rem;
+    font-size: 0.96875rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .pub-links {
+    margin-top: 0.3rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    font-family: var(--font-sans);
+    font-size: 0.84375rem;
+    font-weight: 500;
+    list-style: none;
+    padding: 0;
+  }
+  .pub-note {
+    margin-top: 1.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+  }
+
+  /* ---------- Background ---------- */
+  .timeline {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .timeline li {
+    display: grid;
+    gap: 0.1rem 1.5rem;
+  }
+  @media (min-width: 44rem) {
+    .timeline li {
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+    }
+  }
+  .timeline .when {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--ink-3);
+    font-variant-numeric: lining-nums tabular-nums;
+    padding-top: 0.2rem;
+  }
+  .timeline .what {
+    font-weight: 600;
+  }
+  .timeline .detail {
+    color: var(--ink-2);
+    font-size: 0.96875rem;
+  }
+
+  /* ---------- Contact & footer ---------- */
+  .contact-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .contact-list li {
+    display: grid;
+    gap: 0 1.5rem;
+  }
+  @media (min-width: 44rem) {
+    .contact-list li {
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+    }
+  }
+  .contact-list .k {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--ink-3);
+    padding-top: 0.15rem;
+  }
+  .site-footer {
+    border-top: 1px solid var(--rule);
+    padding-block: 2rem 3rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+  }
+  .site-footer .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+  .home .site-footer a {
+    color: var(--ink-2);
+  }
+
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Research digest (blog) pages keep their utility-class markup;
+   these component classes are restyled to match the homepage.
+------------------------------------------------------------------- */
 @layer components {
   .section-title {
     font-family: var(--font-serif);
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
   .card {
-    background: white;
+    background: #fff;
     border: 1px solid var(--color-border);
-    border-radius: 12px;
-    transition: all 0.25s ease;
+    border-radius: 2px;
+    transition: border-color 0.15s ease;
   }
-
   .card:hover {
-    border-color: var(--color-accent);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-    transform: translateY(-2px);
+    border-color: var(--color-ink-muted);
   }
 
   .tag {
     display: inline-block;
-    padding: 3px 10px;
-    border-radius: 6px;
+    padding: 2px 8px;
+    border-radius: 2px;
     font-size: 0.7rem;
     font-weight: 500;
-    font-family: var(--font-mono);
-    background: rgba(192, 87, 70, 0.08);
-    color: var(--color-accent);
-    border: 1px solid rgba(192, 87, 70, 0.15);
-  }
-
-  .tag-blue {
-    background: rgba(37, 99, 235, 0.08);
-    color: var(--color-accent-blue);
-    border-color: rgba(37, 99, 235, 0.15);
-  }
-
-  .tag-teal {
-    background: rgba(13, 148, 136, 0.08);
-    color: var(--color-accent-teal);
-    border-color: rgba(13, 148, 136, 0.15);
-  }
-
-  .divider {
-    height: 1px;
-    background: linear-gradient(90deg, var(--color-border), transparent);
+    font-family: var(--font-sans);
+    background: var(--color-paper);
+    color: var(--color-ink-light);
+    border: 1px solid var(--color-border);
   }
 
   .prose h2 {
     font-family: var(--font-serif);
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-size: 1.4rem;
+    font-weight: 600;
     color: var(--color-ink);
     margin-top: 2rem;
     margin-bottom: 0.75rem;
   }
   .prose h3 {
     font-family: var(--font-serif);
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 600;
     color: var(--color-ink);
     margin-top: 1.5rem;
@@ -123,17 +773,19 @@
   .prose p {
     color: var(--color-ink-light);
     margin-bottom: 1rem;
-    line-height: 1.8;
+    line-height: 1.7;
   }
   .prose a {
     color: var(--color-accent);
     text-decoration: underline;
     text-underline-offset: 2px;
   }
-  .prose ul, .prose ol {
+  .prose ul,
+  .prose ol {
     color: var(--color-ink-light);
     padding-left: 1.5rem;
     margin-bottom: 1rem;
+    list-style: disc;
   }
   .prose li {
     margin-bottom: 0.4rem;
@@ -142,7 +794,7 @@
     color: var(--color-ink);
   }
   .prose blockquote {
-    border-left: 3px solid var(--color-accent);
+    border-left: 2px solid var(--color-border);
     padding-left: 1rem;
     color: var(--color-ink-muted);
     font-style: italic;
@@ -151,8 +803,22 @@
   .prose code {
     font-family: var(--font-mono);
     font-size: 0.85em;
-    background: rgba(0,0,0,0.04);
-    padding: 2px 6px;
-    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.04);
+    padding: 1px 5px;
+    border-radius: 2px;
+  }
+  .prose hr {
+    border: 0;
+    border-top: 1px solid var(--color-border);
+    margin: 2rem 0;
+  }
+}
+
+@layer components {
+  .project-links {
+    margin-top: 0.4rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
   }
 }

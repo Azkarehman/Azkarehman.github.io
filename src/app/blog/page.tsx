@@ -12,7 +12,7 @@ export default function BlogIndex() {
   return (
     <main className="min-h-screen px-6 py-24 max-w-3xl mx-auto">
       <Link href="/" className="text-accent text-sm hover:underline mb-8 inline-block">
-        &larr; Back to portfolio
+        &larr; Home
       </Link>
 
       <h1 className="font-serif text-4xl md:text-5xl font-bold text-ink mb-2 tracking-tight">

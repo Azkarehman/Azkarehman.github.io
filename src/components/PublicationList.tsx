@@ -76,7 +76,7 @@ export default function PublicationList({
   return (
     <>
       <div className="pub-group">
-        <h3 className="label">Peer-reviewed</h3>
+        <h3>Peer-reviewed</h3>
         <ol className="pub-list">
           {published.map((pub) => (
             <Entry key={pub.title} pub={pub} />
@@ -85,7 +85,7 @@ export default function PublicationList({
       </div>
       {underReview.length > 0 ? (
         <div className="pub-group">
-          <h3 className="label">Under review</h3>
+          <h3>Under review</h3>
           <ol className="pub-list">
             {underReview.map((pub) => (
               <Entry key={pub.title} pub={pub} />

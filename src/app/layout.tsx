@@ -1,23 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { Lora, Newsreader } from "next/font/google";
 import "./globals.css";
 
-const serif = Source_Serif_4({
+const display = Newsreader({
   subsets: ["latin"],
   style: ["normal", "italic"],
   axes: ["opsz"],
-  variable: "--font-source-serif",
+  variable: "--font-newsreader",
   display: "swap",
 });
 
-const sans = Inter({
+const text = Lora({
   subsets: ["latin"],
-  variable: "--font-inter",
+  style: ["normal", "italic"],
+  variable: "--font-lora",
   display: "swap",
 });
 
 const description =
   "Azka Rehman's research asks what deep learning models can learn from routine medical images about conditions the scan was not acquired to measure, such as cardiovascular risk from abdominal CT and carotid atherosclerosis from chest radiographs.";
+
+// Applies the saved or system colour theme before first paint.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://azkarehman.github.io"),
@@ -34,8 +38,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fcfbf8",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafaf8" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a1918" },
+  ],
 };
 
 export default function RootLayout({
@@ -44,7 +50,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Azka Rehman — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  @page { size: Letter; margin: 0.42in 0.6in 0.45in; }
+  :root { --accent: #9f1239; --ink: #333; --muted: #7a7a7a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { hyphens: auto; -webkit-hyphens: auto; font-family: "Source Sans 3", sans-serif; font-size: 9.6pt; line-height: 1.38; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  header { text-align: center; margin-bottom: 10pt; }
+  header h1 { font-family: "Roboto", sans-serif; font-weight: 300; font-size: 24pt; color: #222; letter-spacing: 0.01em; }
+  header .loc { font-style: italic; font-weight: 300; font-size: 8.2pt; color: var(--muted); margin-top: 1pt; }
+  header .contact { font-size: 8pt; color: var(--accent); margin-top: 3pt; }
+  header .contact span.sep { color: #999; margin: 0 6pt; }
+  header svg { width: 7.5pt; height: 7.5pt; vertical-align: -0.5pt; margin-right: 2.5pt; fill: var(--accent); }
+  h2 { display: flex; align-items: center; gap: 4pt; font-size: 15pt; font-weight: 700; color: var(--accent); margin: 11pt 0 5pt; break-after: avoid; }
+  h2::after { content: ""; flex: 1; border-bottom: 0.8pt solid #333; transform: translateY(3pt); margin-left: 2pt; }
+  p.summary { text-align: justify; }
+  table.skills { border-collapse: collapse; width: 100%; }
+  table.skills th { text-align: right; font-weight: 700; white-space: nowrap; padding: 0.6pt 7pt 0.6pt 0; vertical-align: top; color: #333; width: 1%; }
+  table.skills td { padding: 0.6pt 0; color: #444; }
+  .entry { margin-top: 5pt; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; gap: 10pt; }
+  .org { font-weight: 700; color: #333; }
+  .org.accent { color: var(--accent); }
+  .org .pi { font-style: italic; color: var(--accent); margin-left: 6pt; font-weight: 700; }
+  .place { font-style: italic; color: var(--accent); font-weight: 400; white-space: nowrap; }
+  .role { color: #444; }
+  .date { font-style: italic; font-weight: 300; font-size: 8.4pt; color: var(--muted); white-space: nowrap; }
+  ul { list-style: none; margin-top: 1.5pt; }
+  li { position: relative; padding-left: 11pt; margin-top: 1.2pt; text-align: justify; }
+  li::before { content: "•"; position: absolute; left: 2pt; color: #444; }
+  .pubs li { margin-top: 3pt; }
+  .pubs .t { font-style: italic; color: var(--accent); }
+  .pubs .v { font-weight: 700; color: #333; }
+  .pubs .me { font-weight: 700; color: #222; }
+  .pubs .role-tag { font-style: italic; color: #555; }
+  .note { font-size: 8.2pt; color: var(--muted); margin-top: 3pt; }
+  .proj-title { font-weight: 700; color: #444; }
+  .gh { color: var(--accent); }
+  b { font-weight: 700; color: #222; }
+  .k { font-weight: 700; color: #222; }
+  .sep-bar { margin: 0 8pt; color: #333; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Azka Rehman</h1>
+  <p class="loc">Seoul, South Korea</p>
+  <p class="contact">
+    <a href="tel:+821082212598"><svg viewBox="0 0 24 24"><path d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm5 19.5a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z"/></svg>+82 10 8221 2598</a><span class="sep">|</span><a href="mailto:azkarehman@snu.ac.kr"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.4l8 5.2 8-5.2V7z"/></svg>azkarehman@snu.ac.kr</a><span class="sep">|</span><a href="https://scholar.google.com/citations?user=l_B-GWgAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17c0 1.7 3.1 3.5 7 3.5s7-1.8 7-3.5v-3.8L12 17z"/></svg>Google Scholar</a><span class="sep">|</span><a href="https://azkarehman.github.io/"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.6 16.6 0 0 0 0 4zm.8 2h3a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.4-3.6C8 5.5 7.6 6.7 7.2 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h3a8 8 0 0 1-4.4 3.6zm1.7-5.6a16.6 16.6 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg>azkarehman.github.io</a>
+  </p>
+</header>
+
+<h2>Summary</h2>
+<p class="summary">AI/ML Engineer with 5+ years shipping production medical imaging systems across CT, MRI, X‑ray, ultrasound, and CBCT in regulated healthcare environments. Hands‑on with LLM and foundation model fine‑tuning (LoRA, Hugging Face, PyTorch, TensorFlow), AI agent and pipeline design, vector search (Pinecone), and cloud deployment (AWS, Docker, MLflow). Experienced bridging research and engineering: 11 peer‑reviewed publications in clinical AI with production deployments at HealthHub Inc. and Seoul National University Hospital.</p>
+
+<h2>Technical Skills</h2>
+<table class="skills">
+  <tr><th>Languages</th><td>Python (primary), SQL, C/C++, Bash</td></tr>
+  <tr><th>ML Frameworks</th><td>PyTorch, TensorFlow, Keras, Scikit‑learn, Hugging Face Transformers, MONAI, FastAI</td></tr>
+  <tr><th>LLMs and Agents</th><td>LLM fine‑tuning (Mistral‑7B via CheXagent), prompt engineering, LoRA, LangChain, AI agent toolchain design, function‑calling patterns, REST API and microservice integration</td></tr>
+  <tr><th>Foundation Models</th><td>Rad‑DINO, DINOv2, OpenCLIP, BiomedCLIP; linear, selective, and LoRA adaptation; Grad‑CAM explainability</td></tr>
+  <tr><th>MLOps and Cloud</th><td>MLflow, Docker, AWS (EC2, S3), cloud PACS, multi‑GPU training, CI/CD, model inference optimization</td></tr>
+  <tr><th>Data Engineering</th><td>DICOM and NIfTI pipelines (SimpleITK, Pydicom, ITK), NumPy, Pandas, survival analysis (lifelines, Cox PH)</td></tr>
+</table>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><span class="org">Seoul National University (SNU) (QS Rank: 38)</span><span class="place">Seoul, Republic of Korea</span></div>
+  <div class="row"><span class="role">M.S. in Biomedical Science<span class="sep-bar">|</span>GPA: 3.70 / 4.30</span><span class="date">Sept 2023 – Aug 2025</span></div>
+  <ul><li><span class="k">Thesis:</span> <a class="gh" href="https://dcollection.snu.ac.kr/srch/srchDetail/000000190777">AI‑Driven Opportunistic Screening for Cardiovascular Disease Risk Using Abdominal CT Scans</a> (Advisor: Dr. Sang Min Park).</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="org">National University of Sciences and Technology (NUST) (QS Rank: 371)</span><span class="place">Islamabad, Pakistan</span></div>
+  <div class="row"><span class="role">B.S. in Electrical Engineering<span class="sep-bar">|</span>GPA: 3.35 / 4.00</span><span class="date">2016 – 2020</span></div>
+</div>
+
+<h2>Experience</h2>
+<div class="entry">
+  <div class="row"><a class="org accent" href="https://advl.ai/">Advisor Lauren</a><span class="place">Seoul, Republic of Korea</span></div>
+  <div class="row"><span class="role">AI Research Engineer</span><span class="date">May 2026 – Present</span></div>
+  <ul>
+    <li>Designed and deployed an end‑to‑end defect detection and segmentation pipeline by fine‑tuning SAM 3.1 on drone‑captured wind‑turbine imagery; integrated the model into a production inspection system via REST APIs, achieving <b>85% recall</b> and <b>79% precision</b> on the held‑out test set.</li>
+    <li>Built a synthetic training‑data generation pipeline using NVIDIA Isaac Sim, automating scene rendering, annotation, and dataset packaging to enable scalable, repeatable data production for real‑world AI deployment.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span><a class="org accent" href="https://snuhsds.notion.site/Health-System-Data-Science-Lab-07d8299caed84983bccac94e02726f91">Health System Data Science Lab, Seoul National University</a><span class="org"><span class="pi">(PI: Dr. Sang Min Park)</span></span></span><span class="place">Seoul, Republic of Korea</span></div>
+  <div class="row"><span class="role">Graduate Researcher</span><span class="date">Sept 2023 – Aug 2025</span></div>
+  <ul>
+    <li>Engineered an end‑to‑end ML pipeline for opportunistic CVD risk stratification from abdominal CT: data ingestion, deep survival model training on axial CT slices (EfficientNet‑B3), survival‑analysis validation (Cox PH; C‑index 0.742 combined with the Framingham Risk Score), and reporting; validated on 1,732 subjects at SNUH.</li>
+    <li>Fine‑tuned LLM‑backed and vision foundation models (Rad‑DINO, DINOv2, OpenCLIP, CheXagent with Mistral‑7B backbone) under three adaptation protocols (linear, selective, LoRA) using Hugging Face Transformers and PyTorch; best model AUC 0.74 for atherosclerosis detection from chest X‑rays in a regulated hospital environment (IRB: H‑1703‑044‑837).</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><a class="org accent" href="https://healthhub.kr/">HealthHub Inc.</a><span class="place">Seoul, Republic of Korea</span></div>
+  <div class="row"><span class="role">AI Research Engineer</span><span class="date">Jan 2021 – Jul 2023</span></div>
+  <ul>
+    <li>Developed and shipped production deep‑learning modules for 5 imaging modalities (CT, MRI, X‑ray, ultrasound, CBCT), including segmentation models for lung nodules (DSC 88.27), brain tumors, mandibular canals, and thyroid nodules, in a regulated medical‑device software environment (IEC 62304).</li>
+    <li>Integrated models into the HealthHub DICOMLINK production system via microservices and REST APIs; optimized inference latency and deployed containerized services using Docker across cloud‑based PACS environments on AWS.</li>
+    <li>Managed ML experiment lifecycle using MLflow (tracking, model registry, artifact versioning); coordinated multi‑GPU training and co‑authored peer‑reviewed publications from this work.</li>
+  </ul>
+</div>
+
+<h2>Peer‑Reviewed Journal Publications</h2>
+<ul class="pubs">
+  <li><span class="me">A. Rehman</span>, J. Kim, H. Lee, J. Chang, S. M. Park. <a class="t" href="https://doi.org/10.1016/j.compmedimag.2025.102493">Opportunistic AI for enhanced cardiovascular disease risk stratification using abdominal CT scans.</a> <span class="v">Computerized Medical Imaging and Graphics</span>, 120:102493, 2025. <span class="role-tag">[First author]</span></li>
+  <li><span class="me">A. Rehman</span>*, J. Kim*, H. Lee, J. Chang, S. M. Park. <a class="t" href="https://doi.org/10.1161/JAHA.125.048485">Opportunistic Screening of Carotid Atherosclerosis and Cardiovascular Mortality Risk Using Chest Radiographs: A Comparative Study of Foundation Models.</a> <span class="v">Journal of the American Heart Association</span>, 15(17):e048485, 2026. <span class="role-tag">[Co‑first author]</span></li>
+  <li><span class="me">A. Rehman</span>, M. Usman, A. Shahid, S. Latif, J. Qadir. <a class="t" href="https://doi.org/10.3390/s23042346">Selective Deeply Supervised Multi‑Scale Attention Network for Brain Tumor Segmentation.</a> <span class="v">Sensors</span>, 23(4):2346, 2023. <span class="role-tag">[First author]</span></li>
+  <li>H. Lee*, J. Kim*, S. Kwak, <span class="me">A. Rehman</span>, S. M. Park, J. Chang. <a class="t" href="https://doi.org/10.1038/s41746-025-01957-9">Optimizing retinal images based carotid atherosclerosis prediction with explainable foundation models.</a> <span class="v">npj Digital Medicine</span>, 8:582, 2025.</li>
+  <li>A. U. Rehman, <span class="me">A. Rehman</span>, M. U. Farooq, T. Lee, T. M. Khan, I. Razzak, S. M. Gho, A. Lee, D. K. Chae, M. Usman. <a class="t" href="https://doi.org/10.1016/j.iot.2026.101893">SA‑AVAE: A sex‑Aware adversarial variational autoencoder network for biological brain age estimation in IoMT‑Enabled multimodal neuroimages.</a> <span class="v">Internet of Things</span>, 37:101893, 2026.</li>
+  <li>M. Usman, <span class="me">A. Rehman</span>, A. U. Rehman, A. Shahid, T. M. Khan, I. Razzak, M. Chung, Y. G. Shin. <a class="t" href="https://doi.org/10.1016/j.compbiomed.2025.111059">Multi‑encoder self‑adaptive hard attention network with maximum intensity projections for lung nodule segmentation.</a> <span class="v">Computers in Biology and Medicine</span>, 197:111059, 2025.</li>
+  <li>M. Usman, <span class="me">A. Rehman</span>, A. Shahid, S. Latif, Y. G. Shin. <a class="t" href="https://doi.org/10.1016/j.engappai.2023.107597">MEDS‑Net: Multi‑encoder based self‑distilled network with bidirectional maximum intensity projections fusion for lung nodule detection.</a> <span class="v">Engineering Applications of Artificial Intelligence</span>, 129:107597, 2024.</li>
+  <li>M. Usman, <span class="me">A. Rehman</span>, A. Shahid, A. U. Rehman, S. M. Gho, A. Lee, T. M. Khan, I. Razzak. <a class="t" href="https://doi.org/10.1109/JBHI.2024.3505421">Advancing Metaverse‑Based Healthcare With Multimodal Neuroimaging Fusion via Multi‑Task Adversarial Variational Autoencoder for Brain Age Estimation.</a> <span class="v">IEEE Journal of Biomedical and Health Informatics</span>, 30(3):1867–1875, 2026 (early access 2024).</li>
+  <li>M. Usman, <span class="me">A. Rehman</span>, S. Masood, T. M. Khan, J. Qadir. <a class="t" href="https://doi.org/10.1016/j.iot.2024.101065">Intelligent healthcare system for IoMT‑integrated sonography: Leveraging multi‑scale self‑guided attention networks and dynamic self‑distillation.</a> <span class="v">Internet of Things</span>, 25:101065, 2024.</li>
+  <li>M. Usman, <span class="me">A. Rehman</span>, A. M. Saleem, R. Jawaid, S. S. Byon, S. H. Kim, B. D. Lee, M. S. Heo, Y. G. Shin. <a class="t" href="https://doi.org/10.3390/s22249877">Dual‑Stage Deeply Supervised Attention‑Based Convolutional Neural Networks for Mandibular Canal Segmentation in CBCT Scans.</a> <span class="v">Sensors</span>, 22(24):9877, 2022.</li>
+</ul>
+<p class="note">* Equal contribution.</p>
+
+<h2>Peer‑Reviewed Conference Publications</h2>
+<ul class="pubs">
+  <li>M. U. Farooq, A. U. Rehman, <span class="me">A. Rehman</span>, M. Usman, D. K. Chae. <a class="t" href="https://doi.org/10.1109/WACV61042.2026.00587">SSMT‑Net: A Semi‑Supervised Multitask Transformer‑Based Network for Thyroid Nodule Segmentation in Ultrasound Images.</a> <span class="v">IEEE/CVF WACV</span>, pp. 6069–6079, 2026.</li>
+</ul>
+
+<h2>Manuscript Under Review</h2>
+<ul class="pubs">
+  <li><span class="me">A. Rehman</span>, T. J. Kim, J. I. Park, H. Lee, M. Han. <span class="t">Geometry‑Conditioned Landmark Network for Monocular 6‑DoF Pose Estimation of Shipborne UAV Landing Targets.</span> Under review.</li>
+</ul>
+
+<h2>Selected Projects</h2>
+<div class="entry">
+  <div class="row"><span class="proj-title">VLM‑Conditioned Defect Segmentation on Wind Turbine Imagery</span><span class="date">2026</span></div>
+  <ul>
+    <li>Designed 3 systematic ablation experiments injecting language signals into SAM 3.1 ViT‑H (848M params) via CLIP ViT‑B/32 text embeddings, visual query conditioning, and FiLM metadata fusion; implemented with MMSegmentation, PyTorch (bfloat16 mixed precision), and LoRA adapters (rank=8, alpha=16) across 2 GPUs.</li>
+    <li>Findings on VLM‑backbone incompatibilities directly informed final production pipeline achieving 85% recall and 79% precision; tracked all ablation runs with MLflow. <a class="gh" href="https://github.com/Azkarehman/wind-turbine-blade-defect-detection-vlm">GitHub</a>.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="proj-title">Foundation Models for CVD Risk Screening from Chest X‑Rays (JAHA, 2026)</span><span class="date">2024 – 2025</span></div>
+  <ul>
+    <li>Benchmarked Rad‑DINO, DINOv2, OpenCLIP, and CheXagent (Mistral‑7B LLM backbone) under linear, selective, and LoRA fine‑tuning on chest X‑rays from 5,785 participants using Hugging Face Transformers and PyTorch; Rad‑DINO achieved the best AUC, <b>0.74</b> with selective fine‑tuning (95% CI: 0.71–0.77) and with LoRA (0.70–0.76), and the highest clinical relevance index (CRI <b>0.31</b>) under LoRA.</li>
+    <li>Survival analysis on 32,524 participants using lifelines (Cox PH): highest DL‑CXAS tertile HR <b>9.36</b> (95% CI: 3.35–26.15) for CVD mortality after FRS adjustment; Grad‑CAM and CRI for anatomical explainability.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="proj-title">MESAHA‑Net: Efficient Lung Nodule Segmentation on CT</span><span class="date">2022 – 2023</span></div>
+  <ul>
+    <li>Multi‑encoder hard‑attention network combining raw CT with bidirectional MIP views built with PyTorch and Scikit‑image; DSC <b>88.27</b> on LIDC‑IDRI with only <b>0.44M parameters</b> and <b>48 ms</b> inference per slice, outperforming Res‑UNet, DEHA‑Net, and CMSF.</li>
+    <li>Containerized with Docker for deployment in HealthHub DICOMLINK production PACS pipeline; experiment tracking via MLflow. Published in <i>Computers in Biology and Medicine</i>, 2025. <a class="gh" href="https://github.com/Azkarehman/MESAHA-Net">GitHub</a>.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="proj-title">Liver and Tumor Segmentation on Abdominal CT</span><span class="date">2022</span></div>
+  <ul>
+    <li>Attention CNN with semi‑supervised learning and signed distance maps (SDMs) for boundary‑aware liver and tumor segmentation; trained on MICCAI 2017 LiTS Challenge and Decathlon hepatic vessel datasets using Keras, OpenCV, and Scikit‑learn.</li>
+    <li>Outperformed state‑of‑the‑art on tumor segmentation; deployed as part of HealthHub DICOMLINK multi‑organ CT module via Docker. <a class="gh" href="https://github.com/Azkarehman/Liver-Tumor-Segmentation">GitHub</a>.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="proj-title">Medical Named Entity Recognition for Clinical Text</span><span class="date">2022</span></div>
+  <ul>
+    <li>Healthcare NLP pipeline extracting medicines and symptoms from clinical records: FastText (300‑dim, 15‑token window), BiLSTM (150 units), CRF output layer, and domain‑specific false‑positive filtering; built with Python end‑to‑end from tokenization through inference.</li>
+    <li>Demonstrates NLP pipeline design for high‑compliance healthcare data, applicable to enterprise RAG and LLM‑augmented clinical workflows. <a class="gh" href="https://github.com/Azkarehman/NLP-for-Medical-NET-Recognition">GitHub</a>.</li>
+  </ul>
+</div>
+
+<h2>Honors &amp; Awards</h2>
+<ul>
+  <li><b>Departmental Merit Award</b> — highest admissions merit in the Department of Electrical Engineering, National University of Sciences and Technology (NUST), B.S. cohort 2016–2020.</li>
+  <li><b>Gold Medal, Secondary School Certificate</b> — awarded for top academic performance in school in the Federal Board of Intermediate and Secondary Education (FBISE) matriculation examinations, Pakistan.</li>
+</ul>
+</body>
+</html>

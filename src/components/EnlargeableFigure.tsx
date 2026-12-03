@@ -55,7 +55,7 @@ export default function EnlargeableFigure({
   const close = () => dialogRef.current?.close();
 
   return (
-    <figure className="figure" aria-describedby={captionId}>
+    <figure className="figure breakout" aria-describedby={captionId}>
       <a
         ref={openerRef}
         href={src}
